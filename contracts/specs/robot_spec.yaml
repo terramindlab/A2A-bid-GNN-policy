@@ -1,0 +1,73 @@
+# robot_spec.yaml
+# The two agents. Body frame convention: x forward, y left, z up.
+
+meta:
+  name: heterogeneous_pair
+  version: 1
+
+robots:
+  scout:
+    role: fast_scout
+    dims:
+      width_m: 0.35
+      length_m: 0.45
+      height_m: 0.20
+    mass_kg: 8.0
+    initial_pose:
+      x_m: -2.00
+      y_m: 0.00
+      yaw_rad: 0.0
+    motion:
+      max_speed_m_s: 1.50
+      max_accel_m_s2: 1.50
+      max_yaw_rate_rad_s: 2.00
+    actuators:
+      drive_force_max_n: 30.0
+      wheel_torque_max_nm: 2.0
+      grip_force_max_n: 10.0
+    contact:
+      wheel_friction: 0.90
+    battery:
+      start_percent: 90.0
+    capability:
+      payload_kg: 2.0
+      has_gripper: true
+    sensors:
+      front_cam:
+        position_m: [0.18, 0.0, 0.10]
+        euler_rad: [0.0, 0.0, 0.0]
+        fov_horizontal_deg: 90.0
+
+
+
+  lifter:
+    role: heavy_lifter
+    dims:
+      width_m: 0.65
+      length_m: 0.85
+      height_m: 0.35
+    mass_kg: 40.0
+    initial_pose:
+      x_m: -1.70
+      y_m: -1.30
+      yaw_rad: 0.0
+    motion:
+      max_speed_m_s: 0.60
+      max_accel_m_s2: 0.50
+      max_yaw_rate_rad_s: 0.80
+    actuators:
+      drive_force_max_n: 220.0
+      wheel_torque_max_nm: 60.0
+      grip_force_max_n: 40.0
+    contact:
+      wheel_friction: 0.85
+    battery:
+      start_percent: 20.0
+    capability:
+      payload_kg: 15.0
+      has_gripper: true
+    sensors:
+      front_cam:
+        position_m: [0.35, 0.0, 0.20]
+        euler_rad: [0.0, 0.0, 0.0]
+        fov_horizontal_deg: 80.0

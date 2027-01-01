@@ -1,0 +1,56 @@
+# arena_spec.yaml
+# Single source of truth for the 5 x 5 m arena.
+# Units: metres, kilograms, radians, seconds, newtons.
+# No centimetres, no degrees except fields whose name ends in _deg.
+
+meta:
+  name: dual_engine_arena
+  version: 1
+  description: "5 x 5 m room, one divider wall, one doorway, one alcove, two zones."
+
+arena:
+  size_x: 5.0            # interior width along x
+  size_y: 5.0            # interior depth along y
+  wall_height: 0.6
+  wall_thickness: 0.15
+  floor_friction: 0.80
+
+divider:
+  x_center: 0.0
+  thickness: 0.15
+  height: 0.60
+  doorway_y_center: 0.0
+  doorway_width: 1.10    # opening runs y = -0.55 .. +0.55
+  clearance_margin_m: 0.10   # kept free on each side when a robot passes
+
+alcove:
+  x_min: -1.30
+  x_max: -0.30
+  y_min: 0.90
+  y_max: 1.90
+
+zones:
+  zone_a:
+    role: pickup
+    x_min: -2.30
+    x_max: -1.20
+    y_min: -2.00
+    y_max: 2.00
+  zone_b:
+    role: dropoff
+    x_min: 1.20
+    x_max: 2.30
+    y_min: -2.00
+    y_max: 2.00
+
+overhead_camera:
+  position_m: [0.0, 0.0, 4.00]
+  looks_at_m: [0.0, 0.0, 0.0]
+  up_axis: [0.0, 1.0, 0.0]
+  fov_vertical_deg: 70.0
+  width_px: 1280
+  height_px: 720
+
+physics:
+  timestep_s: 0.002
+  gravity_m_s2: 9.81
