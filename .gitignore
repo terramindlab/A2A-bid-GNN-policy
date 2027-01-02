@@ -4,3 +4,5 @@
 /.DS_Store
 /.vscode__pycache__/
 __pycache__/
+/
+.vscode/
