@@ -6,6 +6,10 @@
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 import math
 
+
+
+"""site arena schema rules"""
+
 class StrictModel(BaseModel):
     """Base for all spec models. No unknown keys, and the object is frozen after it is built."""   
     model_config = ConfigDict(frozen=True, extra="forbid") 
@@ -176,6 +180,13 @@ class ArenaSpec(StrictModel):
                     raise ValueError(f"{name} overlaps the divider wall")
         return self
 
+
+
+
+
+
+"""robot schema rules"""
+
 class Dims(StrictModel):
     """The robot bounding box: width, length and height in metres."""
 
@@ -197,3 +208,66 @@ class Motion(StrictModel):
     max_accel_m_s2: float = Field(gt=0)
     max_yaw_rate_rad_s: float = Field(gt=0)
 
+class Actuators(StrictModel):
+    """The hard limits of the motors and the gripper."""
+
+    drive_force_max_n: float = Field(gt=0)
+    wheel_torque_max_nm: float = Field(gt=0)
+    grip_force_max_n: float = Field(gt=0)
+
+class Contact(StrictModel):
+    """How much grip the wheels have on the floor."""
+
+    wheel_friction: float = Field(gt=0, le=2.0)
+
+class Battery(StrictModel):
+    """The charge a robot starts the episode with, in percent."""
+
+    start_percent: float = Field(ge=0, le=100)
+
+class Capability(StrictModel):
+    """What the robot can do, used later when robots bid on tasks."""
+
+    payload_kg: float = Field(ge=0)
+    has_gripper: bool
+
+class SensorSpec(StrictModel):
+    """One camera on the robot body: where it sits and how wide it sees."""
+
+    position_m: tuple[float, float, float]
+    euler_rad: tuple[float, float, float]
+    fov_horizontal_deg: float = Field(gt=0, lt=180)
+
+class RobotSpec(StrictModel):
+    """One full robot: body, limits, charge, capability and sensors."""
+
+    role: str
+    dims: Dims
+    mass_kg: float = Field(gt=0)
+    initial_pose: Pose
+    motion: Motion
+    actuators: Actuators
+    contact: Contact
+    battery: Battery
+    capability: Capability
+    sensors: dict[str, SensorSpec]
+
+    def footprint_at(self, pose: Pose) -> Rect:
+        """Axis-aligned box around the robot at a given pose, in metres."""
+        reach_x = 0.5 * (self.dims.length_m * abs(math.cos(pose.yaw_rad))
+                         + self.dims.width_m * abs(math.sin(pose.yaw_rad)))
+        reach_y = 0.5 * (self.dims.length_m * abs(math.sin(pose.yaw_rad))
+                         + self.dims.width_m * abs(math.cos(pose.yaw_rad)))
+        return Rect(x_min=pose.x_m - reach_x, x_max=pose.x_m + reach_x,
+                    y_min=pose.y_m - reach_y, y_max=pose.y_m + reach_y)
+
+    @property
+    def start_box(self) -> Rect:
+        """The footprint box at the starting pose, ready for overlap checks."""
+        return self.footprint_at(self.initial_pose)
+
+class RobotSet(StrictModel):
+    """The robot file: metadata plus every robot, keyed by its name."""
+
+    meta: MetaSpec
+    robots: dict[str, RobotSpec]
