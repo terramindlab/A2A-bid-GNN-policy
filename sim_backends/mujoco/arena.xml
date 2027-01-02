@@ -1,0 +1,27 @@
+<mujoco model="dual_engine_arena">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <asset>
+    <material name="floor"  rgba="0.22 0.22 0.25 1"/>
+    <material name="wall"   rgba="0.82 0.82 0.86 1"/>
+    <material name="alcove" rgba="0.00 0.85 1.00 1"/>
+    <material name="zone_a" rgba="1.00 0.72 0.05 1"/>
+    <material name="zone_b" rgba="0.05 0.80 0.45 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 4.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor" friction="0.80 0.005 0.0001"/>
+    <camera name="overhead" pos="0.0 0.0 4.0" xyaxes="1 0 0 0 1 0" fovy="70.0"/>
+    <geom name="outer_0" type="box" material="wall" pos="-2.5750 0.0000 0.3000" size="0.0750 2.6500 0.3000"/>
+    <geom name="outer_1" type="box" material="wall" pos="2.5750 0.0000 0.3000" size="0.0750 2.6500 0.3000"/>
+    <geom name="outer_2" type="box" material="wall" pos="0.0000 -2.5750 0.3000" size="2.5000 0.0750 0.3000"/>
+    <geom name="outer_3" type="box" material="wall" pos="0.0000 2.5750 0.3000" size="2.5000 0.0750 0.3000"/>
+    <geom name="divider_0" type="box" material="wall" pos="0.0000 -1.5250 0.3000" size="0.0750 0.9750 0.3000"/>
+    <geom name="divider_1" type="box" material="wall" pos="0.0000 1.5250 0.3000" size="0.0750 0.9750 0.3000"/>
+    <geom name="mat_zone_a" type="box" material="zone_a" pos="-1.7500 0.0000 0.0020" size="0.5500 2.0000 0.0020" contype="0" conaffinity="0" group="1"/>
+    <geom name="mat_zone_b" type="box" material="zone_b" pos="1.7500 0.0000 0.0020" size="0.5500 2.0000 0.0020" contype="0" conaffinity="0" group="1"/>
+    <geom name="mat_alcove" type="box" material="alcove" pos="-0.8000 1.4000 0.0070" size="0.5000 0.5000 0.0020" contype="0" conaffinity="0" group="1"/>
+    <geom name="axis_x" type="capsule" size="0.015" contype="0" conaffinity="0" group="1" fromto="0 0 0.02 0.35 0 0.02" rgba="1 0 0 1"/>
+    <geom name="axis_y" type="capsule" size="0.015" contype="0" conaffinity="0" group="1" fromto="0 0 0.02 0 0.35 0.02" rgba="0 1 0 1"/>
+    <geom name="axis_z" type="capsule" size="0.015" contype="0" conaffinity="0" group="1" fromto="0 0 0.00 0 0 0.35" rgba="0 0 1 1"/>
+  </worldbody>
+</mujoco>
