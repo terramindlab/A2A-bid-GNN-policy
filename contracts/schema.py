@@ -35,6 +35,11 @@ class Rect(StrictModel):
         return self.x_max - self.x_min
 
     @property
+    def center(self) -> tuple[float, float]:
+        """Middle point of the box, in metres."""
+        return (0.5 * (self.x_min + self.x_max), 0.5 * (self.y_min + self.y_max))
+
+    @property
     def size_y(self) -> float:
         """Depth of the box along y, in metres."""
         return self.y_max - self.y_min

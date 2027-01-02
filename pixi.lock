@@ -489,6 +489,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/osx-arm64/lzo-2.10-h74c22ad_1003.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/m4-1.4.21-h602ebc4_0.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/markupsafe-3.0.4-py314he08ecf6_5.conda
+      - conda: https://prefix.dev/conda-forge/osx-arm64/matplotlib-3.11.2-py314he55896b_2.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/matplotlib-base-3.11.2-py314h0f8914a_2.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/metis-5.1.0-h4fd61ea_1008.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/mimalloc-3.4.1-h784d473_0.conda
@@ -10069,6 +10070,19 @@ packages:
   run_exports: {}
   size: 29373
   timestamp: 1794823854996
+- conda: https://prefix.dev/conda-forge/osx-arm64/matplotlib-3.11.2-py314he55896b_2.conda
+  sha256: 682418e03b465f7bf4d01608cae10ea769e88c6f2daad423bc3332f9e3ed5a05
+  md5: ec49ad34970368ceccbbd3726532c9ec
+  depends:
+  - matplotlib-base >=3.11.2,<3.11.3.0a0
+  - python >=3.14,<3.15.0a0
+  - python_abi 3.14.* *_cp314
+  - tornado >=5
+  license: PSF-2.0
+  license_family: PSF
+  run_exports: {}
+  size: 14870
+  timestamp: 1796824420947
 - conda: https://prefix.dev/conda-forge/osx-arm64/matplotlib-base-3.11.2-py314h0f8914a_2.conda
   sha256: 8b8d58ca511dfe23dd24e0458842f6ba528fe8ad001f1aeccc630b734e97a796
   md5: bf83f59b948b783e5b920ec05cf74206
