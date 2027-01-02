@@ -3,3 +3,4 @@
 /pixi.toml
 /.DS_Store
 /.vscode__pycache__/
+__pycache__/
