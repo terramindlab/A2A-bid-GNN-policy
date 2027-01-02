@@ -34,17 +34,54 @@ def outer_wall_rects(arena: ArenaSpec) -> list[Rect]:
              y_min=room.y_max, y_max=room.y_max + thickness),
     ]
 
+def texture_lines() -> list[str]:
+    """Return the sky gradient, the floor grid and the wall tile textures."""
+    return [
+        '    <texture name="sky" type="skybox" builtin="gradient"'
+        ' rgb1="0.30 0.38 0.50" rgb2="0.02 0.02 0.03" width="512" height="3072"/>',
+        '    <texture name="grid" type="2d" builtin="checker" width="512" height="512"'
+        ' rgb1="0.20 0.21 0.24" rgb2="0.15 0.16 0.18" mark="edge" markrgb="0.30 0.32 0.36"/>',
+        '    <texture name="panel" type="2d" builtin="checker" width="512" height="512"'
+        ' rgb1="0.88 0.89 0.92" rgb2="0.80 0.81 0.85"/>',
+    ]
+
 def material_lines(arena: ArenaSpec) -> list[str]:
     """Return the floor, wall, alcove and zone materials as XML lines."""
     zone_colors = {"pickup": "1.00 0.72 0.05 1", "dropoff": "0.05 0.80 0.45 1"}
     lines = [
-        '    <material name="floor"  rgba="0.22 0.22 0.25 1"/>',
-        '    <material name="wall"   rgba="0.82 0.82 0.86 1"/>',
-        '    <material name="alcove" rgba="0.00 0.85 1.00 1"/>',
+        '    <material name="floor" texture="grid" texuniform="true" texrepeat="1 1"'
+        ' specular="0.15" shininess="0.25"/>',
+        '    <material name="wall" texture="panel" texuniform="true" texrepeat="1 1"'
+        ' specular="0.20" shininess="0.30"/>',
+        '    <material name="alcove" rgba="0.00 0.85 1.00 1" emission="0.18"'
+        ' specular="0.35" shininess="0.60"/>',
     ]
     for name, zone in arena.zones.items():
-        lines.append(f'    <material name="{name}" rgba="{zone_colors[zone.role]}"/>')
+        lines.append(f'    <material name="{name}" rgba="{zone_colors[zone.role]}"'
+                     f' emission="0.18" specular="0.35" shininess="0.60"/>')
     return lines
+
+def visual_lines() -> list[str]:
+    """Return the <visual> block: softer headlight, fog and sharper shadows."""
+    return [
+        "  <visual>",
+        '    <global fovy="45"/>',
+        '    <headlight ambient="0.25 0.26 0.30" diffuse="0.35 0.35 0.38" specular="0.05 0.05 0.05"/>',
+        '    <rgba haze="0.10 0.13 0.19 1"/>',
+        '    <quality shadowsize="4096"/>',
+        "  </visual>",
+    ]
+
+def light_lines() -> list[str]:
+    """Return a warm key light, a cool fill light and a soft overhead spot."""
+    return [
+        '    <light name="key" pos="2.0 2.0 5.0" dir="-0.35 -0.35 -1" directional="true"'
+        ' castshadow="true" diffuse="0.85 0.82 0.74" specular="0.30 0.30 0.30"/>',
+        '    <light name="fill" pos="-3.0 -3.0 4.0" dir="0.5 0.5 -1" directional="true"'
+        ' castshadow="false" diffuse="0.22 0.30 0.45" specular="0 0 0"/>',
+        '    <light name="spot" pos="0 0 2.9" dir="0 0 -1" directional="false" cutoff="70"'
+        ' diffuse="0.45 0.40 0.30" specular="0.15 0.15 0.15" castshadow="false"/>',
+    ]
 
 def wall_lines(arena: ArenaSpec) -> list[str]:
     """Return the four outer walls and the two divider wall pieces."""
@@ -72,24 +109,25 @@ def axis_lines() -> list[str]:
     ]
 
 def body_lines(arena: ArenaSpec) -> list[str]:
-    """Return every line inside <worldbody>: light, floor, camera, walls, mats, axes."""
+    """Return every line inside <worldbody>: lights, floor, camera, walls, mats, axes."""
     camera = arena.overhead_camera
     lines = [
-        '    <light pos="0 0 4.5" dir="0 0 -1" directional="true"/>',
-        f'    <geom name="floor" type="plane" size="3 3 0.05" material="floor"'
+        f'    <geom name="floor" type="plane" size="20 20 0.05" material="floor"'
         f' friction="{arena.arena.floor_friction:.2f} 0.005 0.0001"/>',
         f'    <camera name="overhead" pos="{camera.position_m[0]} {camera.position_m[1]}'
         f' {camera.position_m[2]}" xyaxes="1 0 0 0 1 0" fovy="{camera.fov_vertical_deg}"/>',
     ]
-    lines += wall_lines(arena) + mat_lines(arena) + axis_lines()
+    lines += light_lines() + wall_lines(arena) + mat_lines(arena) + axis_lines()
     return lines
 
 def build_xml(arena: ArenaSpec) -> str:
     """Assemble the complete arena.xml text from the loaded spec."""
     parts = [f'<mujoco model="{arena.meta.name}">',
              f'  <option timestep="{arena.physics.timestep_s}"'
-             f' gravity="0 0 -{arena.physics.gravity_m_s2}"/>',
-             "  <asset>"]
+             f' gravity="0 0 -{arena.physics.gravity_m_s2}"/>']
+    parts += visual_lines()
+    parts += ["  <asset>"]
+    parts += texture_lines()
     parts += material_lines(arena)
     parts += ["  </asset>", "  <worldbody>"]
     parts += body_lines(arena)
